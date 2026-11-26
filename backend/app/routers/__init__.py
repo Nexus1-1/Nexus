@@ -1,6 +1,6 @@
 from typing import List
 from fastapi import APIRouter, HTTPException
-from app.schemas.videojuego import VideojuegoCreate, VideojuegoResponse
+from app.schemas.videojuegos import VideojuegoCreate, VideojuegoResponse
 from app.services import videojuego_service
 
 router = APIRouter(prefix="/videojuegos", tags=["Videojuegos"])

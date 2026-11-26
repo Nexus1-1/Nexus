@@ -1,5 +1,5 @@
 from app.core.database import supabase
-from app.schemas.videojuego import VideojuegoCreate
+from app.schemas.videojuegos import VideojuegoCreate
 
 TABLE_NAME = "videojuegos"
 

@@ -1,16 +1,32 @@
-from app.core.database import supabase
+﻿from app.core.database import get_db
 from app.schemas.videojuegos import VideojuegoCreate
-
-TABLE_NAME = "videojuegos"
 
 
 def get_all_videojuegos():
-    response = supabase.table(TABLE_NAME).select("*").order("id").execute()
-    return response.data
+    with get_db() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT id, titulo, valoracion, precios, created_at::text
+                FROM public.videojuegos
+                ORDER BY id;
+                """
+            )
+            return [dict(row) for row in cur.fetchall()]
 
 
 def create_videojuego(data: VideojuegoCreate):
-    response = supabase.table(TABLE_NAME).insert(data.model_dump()).execute()
-    if not response.data:
-        raise ValueError("No se pudo crear el videojuego")
-    return response.data[0]
+    with get_db() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                INSERT INTO public.videojuegos (titulo, valoracion, precios)
+                VALUES (%s, %s, %s)
+                RETURNING id, titulo, valoracion, precios, created_at::text;
+                """,
+                (data.titulo, data.valoracion, data.precios),
+            )
+            row = cur.fetchone()
+            if not row:
+                raise ValueError("No se pudo crear el videojuego")
+            return dict(row)

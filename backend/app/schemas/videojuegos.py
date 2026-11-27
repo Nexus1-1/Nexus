@@ -1,17 +1,19 @@
-﻿from typing import Optional
-from pydantic import BaseModel, Field
+﻿from pydantic import BaseModel
 
 
-class VideojuegoBase(BaseModel):
-    titulo: str = Field(..., min_length=1)
-    valoracion: Optional[float] = Field(default=None, ge=0, le=10)
-    precios: Optional[float] = Field(default=None, ge=0)
+class VideojuegoCreate(BaseModel):
+    titulo: str
+    plataforma: str
+    horas: int | float = 0
+    puntuacion: int | float = 0
+    imagen_url: str | None = None
+    precio: int | float = 0
 
 
-class VideojuegoCreate(VideojuegoBase):
-    pass
-
-
-class VideojuegoResponse(VideojuegoBase):
-    id: int
-    created_at: Optional[str] = None
+class VideojuegoPatch(BaseModel):
+    titulo: str | None = None
+    plataforma: str | None = None
+    horas: int | float | None = None
+    puntuacion: int | float | None = None
+    imagen_url: str | None = None
+    precio: int | float | None = None

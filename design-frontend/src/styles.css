@@ -1,0 +1,396 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "Manrope", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-surface: var(--surface);
+  --color-surface-lowest: var(--surface-lowest);
+  --color-surface-low: var(--surface-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-high: var(--surface-high);
+  --color-surface-highest: var(--surface-highest);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-cyber: var(--cyber);
+  --color-cyber-fixed: var(--cyber-fixed);
+  --color-cyber-dim: var(--cyber-dim);
+  --color-on-cyber: var(--on-cyber);
+  --color-ember: var(--ember);
+  --color-ember-container: var(--ember-container);
+  --color-ember-fixed: var(--ember-fixed);
+  --color-on-ember: var(--on-ember);
+  --color-crimson: var(--crimson);
+  --color-crimson-soft: var(--crimson-soft);
+  --color-on-crimson: var(--on-crimson);
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 0.75rem;
+  --surface: oklch(0.188 0.016 264);
+  --surface-lowest: oklch(0.157 0.015 264);
+  --surface-low: oklch(0.224 0.014 264);
+  --surface-container: oklch(0.242 0.014 264);
+  --surface-high: oklch(0.285 0.014 264);
+  --surface-highest: oklch(0.328 0.014 264);
+  --on-surface: oklch(0.912 0.011 264);
+  --on-surface-variant: oklch(0.818 0.018 205);
+  --outline: oklch(0.648 0.018 205);
+  --outline-variant: oklch(0.392 0.018 205);
+  --cyber: oklch(0.878 0.152 197);
+  --cyber-fixed: oklch(0.915 0.118 197);
+  --cyber-dim: oklch(0.812 0.142 197);
+  --on-cyber: oklch(0.235 0.045 200);
+  --ember: oklch(0.848 0.112 68);
+  --ember-container: oklch(0.768 0.172 62);
+  --ember-fixed: oklch(0.912 0.068 68);
+  --on-ember: oklch(0.285 0.072 58);
+  --crimson: oklch(0.638 0.238 14);
+  --crimson-soft: oklch(0.822 0.118 14);
+  --on-crimson: oklch(0.968 0.012 14);
+  --background: var(--surface);
+  --foreground: var(--on-surface);
+  --card: var(--surface-container);
+  --card-foreground: var(--on-surface);
+  --popover: var(--surface-low);
+  --popover-foreground: var(--on-surface);
+  --primary: oklch(0.962 0.036 198);
+  --primary-foreground: var(--on-cyber);
+  --secondary: var(--ember);
+  --secondary-foreground: var(--on-ember);
+  --muted: var(--surface-high);
+  --muted-foreground: var(--on-surface-variant);
+  --accent: var(--surface-highest);
+  --accent-foreground: var(--on-surface);
+  --destructive: var(--crimson);
+  --destructive-foreground: var(--on-crimson);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: var(--cyber);
+  --chart-1: var(--cyber);
+  --chart-2: var(--ember-container);
+  --chart-3: var(--crimson);
+  --chart-4: var(--cyber-fixed);
+  --chart-5: var(--ember-fixed);
+  --sidebar: var(--surface-lowest);
+  --sidebar-foreground: var(--on-surface);
+  --sidebar-primary: var(--cyber);
+  --sidebar-primary-foreground: var(--on-cyber);
+  --sidebar-accent: var(--surface-high);
+  --sidebar-accent-foreground: var(--on-surface);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: var(--cyber);
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility glow-cyber {
+  box-shadow: 0 0 20px color-mix(in oklab, var(--cyber) 32%, transparent);
+}
+
+@utility glow-ember {
+  box-shadow: 0 0 20px color-mix(in oklab, var(--ember-container) 32%, transparent);
+}
+
+@utility glow-crimson {
+  box-shadow: 0 0 20px color-mix(in oklab, var(--crimson) 34%, transparent);
+}
+
+@utility glow-soft {
+  box-shadow: 0 8px 32px color-mix(in oklab, var(--cyber) 12%, transparent);
+}
+
+@utility text-gradient-cyber {
+  background: linear-gradient(
+    135deg,
+    var(--cyber-fixed) 0%,
+    var(--primary) 50%,
+    var(--ember-fixed) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+
+/* ===== Animations ===== */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 12px color-mix(in oklab, var(--cyber) 25%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 24px color-mix(in oklab, var(--cyber) 45%, transparent);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@utility animate-fade-in-up {
+  animation: fade-in-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@utility animate-fade-in {
+  animation: fade-in 0.4s ease-out both;
+}
+
+@utility animate-scale-in {
+  animation: scale-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@utility animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--surface-high) 25%,
+    var(--surface-highest) 50%,
+    var(--surface-high) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@utility animate-pulse-glow {
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+@utility animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@utility animate-slide-in-right {
+  animation: slide-in-right 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Stagger delays for card grids */
+@utility stagger-1 {
+  animation-delay: 0.05s;
+}
+@utility stagger-2 {
+  animation-delay: 0.1s;
+}
+@utility stagger-3 {
+  animation-delay: 0.15s;
+}
+@utility stagger-4 {
+  animation-delay: 0.2s;
+}
+@utility stagger-5 {
+  animation-delay: 0.25s;
+}
+@utility stagger-6 {
+  animation-delay: 0.3s;
+}
+
+/* Smooth scrolling & selection */
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--cyber) 35%, transparent);
+    color: var(--on-surface);
+  }
+
+  /* Focus visible for accessibility */
+  :focus-visible {
+    outline: 2px solid var(--cyber);
+    outline-offset: 2px;
+  }
+}
+
+/* Card hover lift */
+.game-card {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.3s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow:
+    0 20px 40px -12px color-mix(in oklab, var(--cyber) 18%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--cyber) 15%, transparent);
+}
+
+.game-card:active {
+  transform: translateY(-1px) scale(1.005);
+}
+
+/* Category tab pill active indicator */
+.tab-pill {
+  position: relative;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.2s ease;
+}
+
+.tab-pill:active {
+  transform: scale(0.96);
+}
+
+/* Search overlay */
+.search-backdrop {
+  backdrop-filter: blur(12px);
+  background: color-mix(in oklab, var(--surface-lowest) 85%, transparent);
+}
+
+/* Safe area for mobile bottom nav */
+.safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}

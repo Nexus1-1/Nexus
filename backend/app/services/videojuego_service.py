@@ -1,6 +1,6 @@
 ﻿from fastapi import HTTPException
 from app.core.database import get_conn
-from app.schemas.videojuego import VideojuegoCreate, VideojuegoPatch
+from app.schemas.videojuegos import VideojuegoCreate, VideojuegoPatch
 
 
 def _formatear(row) -> dict:
